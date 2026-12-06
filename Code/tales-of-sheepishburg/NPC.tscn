@@ -7,9 +7,28 @@
 height = 2.512
 radius = 0.446
 
+[sub_resource type="Theme" id="Theme_ll5ud"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u1jv5"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.76828015, 0.70223784, 0.6626149, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.41725218, 0.28439376, 0.16462022, 1)
+border_blend = true
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+corner_detail = 10
+
 [node name="NPC" type="CharacterBody3D" unique_id=250928475]
 script = ExtResource("1_7cv4r")
-pathToNode = NodePath(".")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1732183499]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -0.000122062, 1.24717, -0.00263029)
@@ -17,3 +36,26 @@ shape = SubResource("CylinderShape3D_tbjyj")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=507087498]
 stream = ExtResource("3_3cwy4")
+
+[node name="Interact_Prompt" type="RichTextLabel" parent="." unique_id=921703673]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Dialogue" type="RichTextLabel" parent="." unique_id=1339865878]
+visible = false
+anchors_preset = -1
+anchor_left = 0.31800002
+anchor_right = 0.68200004
+offset_left = -113.33603
+offset_top = 40.0
+offset_right = 113.33594
+offset_bottom = 254.0
+grow_horizontal = 2
+theme = SubResource("Theme_ll5ud")
+theme_override_colors/default_color = Color(0.19672236, 0.12318688, 0.03163473, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_font_sizes/normal_font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxFlat_u1jv5")
+text = "this is some text"
+metadata/_edit_use_anchors_ = true
