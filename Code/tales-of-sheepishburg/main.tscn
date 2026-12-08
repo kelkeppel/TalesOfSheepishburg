@@ -3,7 +3,11 @@
 [ext_resource type="PackedScene" uid="uid://73owhcpm6hqp" path="res://player.tscn" id="1_aypqv"]
 [ext_resource type="PackedScene" uid="uid://c2rjy6ujr85u7" path="res://NPC.tscn" id="3_unwju"]
 [ext_resource type="MeshLibrary" uid="uid://bpbsxsljel1sy" path="res://mesh_library.tres" id="3_ylbgi"]
+[ext_resource type="PackedScene" uid="uid://ojdkqbr8t4r2" path="res://Models/mrsrabbitson.glb" id="5_4c57u"]
+[ext_resource type="PackedScene" uid="uid://b70gpl2poat71" path="res://Models/mrrabbitson.glb" id="6_efxa6"]
 [ext_resource type="MeshLibrary" uid="uid://0qme8w7nu1k5" path="res://foliageMeshLibrary.meshlib" id="7_1mgrc"]
+[ext_resource type="PackedScene" uid="uid://dxpmdd8kse7ut" path="res://Models/table.glb" id="7_272bh"]
+[ext_resource type="PackedScene" uid="uid://b5mckmkiu1bva" path="res://Models/table set.glb" id="8_5vw27"]
 [ext_resource type="PackedScene" uid="uid://criasrjq6vtbq" path="res://Models/rabbitBaseModel.glb" id="8_ckj14"]
 [ext_resource type="MeshLibrary" uid="uid://bx01e6c8nu68a" path="res://buildingMeshes.meshlib" id="9_gbcl0"]
 
@@ -52,23 +56,26 @@ data = {
 [node name="Player" parent="." unique_id=2030075254 instance=ExtResource("1_aypqv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.7813, 0.519511, 32.436)
 
-[node name="NPC" parent="." unique_id=758327467 instance=ExtResource("3_unwju")]
-transform = Transform3D(0.620231, 0, 0.784419, 0, 1, 0, -0.784419, 0, 0.620231, 1.65865, 0.158712, -4.19565)
+[node name="MrsRabbitson" parent="." unique_id=758327467 instance=ExtResource("3_unwju")]
+transform = Transform3D(0.9008554, 0, 0.3729399, 0, 0.97499985, 0, -0.3729399, 0, 0.9008554, 1.855404, 0.158712, -4.19565)
+prompt_message = "Talk with Mrs Rabbitson?"
 dialogue_file = "res://Dialogue/MrsRabbitson.txt"
 
-[node name="Dialogue" parent="NPC" index="3" unique_id=1339865878]
+[node name="Interact_Prompt" parent="MrsRabbitson" index="2" unique_id=921703673]
 visible = false
+
+[node name="Dialogue" parent="MrsRabbitson" index="3" unique_id=1339865878]
 text = "You notice Mrs. Rabbitson seems sad."
 
-[node name="rabbitBaseModel2" parent="NPC" unique_id=1876233452 instance=ExtResource("8_ckj14")]
-transform = Transform3D(-0.815565, 0, 5.9604645e-08, 0, 0.70334, 0, -8.940697e-08, 0, -0.81968606, 0, 2.69823, 0)
+[node name="mrsrabbitson" parent="MrsRabbitson" unique_id=969773912 instance=ExtResource("5_4c57u")]
+transform = Transform3D(-0.63986254, 0, -0.3301151, 0, 0.72, 0, 0.3301151, 0, -0.63986254, 0, 3.0925436, 0)
 
-[node name="NPC2" parent="." unique_id=559451311 instance=ExtResource("3_unwju")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.819386)
-prompt_message = "Interact 2"
+[node name="MrRabbitson" parent="." unique_id=559451311 instance=ExtResource("3_unwju")]
+transform = Transform3D(1.17, 0, 0, 0, 1.17, 0, 0, 0, 1.17, -0.53969765, 0, -4.819386)
+prompt_message = "Talk with Mr Rabbitson?"
 
-[node name="rabbitBaseModel3" parent="NPC2" unique_id=1029726823 instance=ExtResource("8_ckj14")]
-transform = Transform3D(-0.096099615, 0, -0.73276615, 0, 0.670843, 0, 0.8685138, 0, -0.0810796, -0.15825486, 2.7395818, -0.025997162)
+[node name="mrrabbitson" parent="MrRabbitson" unique_id=1841693873 instance=ExtResource("6_efxa6")]
+transform = Transform3D(0.64055693, 0, -0.5014443, 0, 0.6708429, 0, 0.5943385, 0, 0.5404384, -0.15825486, 2.7395818, -0.025996685)
 
 [node name="NPC3" parent="." unique_id=250928475 instance=ExtResource("3_unwju")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.855849, 0, -4.819386)
@@ -84,4 +91,10 @@ data = {
 }
 metadata/_editor_floor_ = Vector3(0, 0, 0)
 
-[editable path="NPC"]
+[node name="table" parent="." unique_id=1003137625 instance=ExtResource("7_272bh")]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 7.6722927, 0.61338234, 9.179897)
+
+[node name="table set" parent="." unique_id=740679541 instance=ExtResource("8_5vw27")]
+transform = Transform3D(0.004908918, 0, 0.124903575, 0, 0.125, 0, -0.124903575, 0, 0.004908918, 7.3884077, 0.48840523, 7.2105713)
+
+[editable path="MrsRabbitson"]

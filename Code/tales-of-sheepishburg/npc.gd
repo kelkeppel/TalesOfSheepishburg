@@ -20,7 +20,7 @@ var line_count = 1
 #this is the function that runs when the NPC is interacted with
 func on_interact():
 	#this is the array that holds the actual dialogue text
-	var dialogue_lines
+	var dialogue_lines = Array()
 	dialogue_lines = load_from_file()
 	#if the dialogue ui is not visible, then we know that this is the player's initial interaction
 	if(dialogue_ui.visible == true):
@@ -36,7 +36,7 @@ func on_interact():
 	
 	print(" interacted with ", name)
 	
-	#$AudioStreamPlayer3D.play()
+	$AudioStreamPlayer3D.play()
 	
 #_on_ready runs once when the node is instantiated at the start of the game.
 func _on_ready():

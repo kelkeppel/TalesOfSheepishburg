@@ -17,16 +17,23 @@ func _physics_process(delta):
 	#check for input
 	if Input.is_action_pressed("move_right"):
 		direction.x += 1
+		
 	elif Input.is_action_pressed("move_left"):
 		direction.x -= 1
+		
 	elif Input.is_action_pressed("move_backward"):
 		direction.z += 1
+		
 	elif Input.is_action_pressed("move_forward"):
 		direction.z -= 1
-	else:
+		
+	#else:
 		#Instead of having it go straight to 0, it should be a decrement
-		direction = Vector3.ZERO
-			
+		#direction = Vector3.ZERO
+	#direction = direction.normalized()
+	
+	#$Pivot.basis = Basis.looking_at(direction)
+	
 	#normalize the vector so if the player is pressing two keys at once (going diagonal) it'll be the same speed
 	if direction != Vector3.ZERO:
 		direction = direction.normalized()

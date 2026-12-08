@@ -1,4 +1,5 @@
 |1| `
 Mrs. Rabbitson: "Clover! Oh how glad we are to see you." `
-Clover: "I'm glad to see you too...? It's only been one day." `
-Clover: "Is something wrong?" `
+You: "I'm glad to see you too...? It's only been one day." `
+You: "Is something wrong?" `
+Mrs. Rabbitson: "We were all set to make our famous apple pie for the banquet tomorrow" `
